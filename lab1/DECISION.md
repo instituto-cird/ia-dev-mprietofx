@@ -36,11 +36,5 @@ Reclamo R20 (cobro_duplicado): nube-grande dio confianza baja y nube-chico alta,
 
 ## 5. Lo que el chequeo no verifica
 
-En esta muestra de 20 reclamos no hubo ningún caso en que un modelo se equivocara con confianza alta (las tres configuraciones obtuvieron 20/20 aciertos y 0 respuestas inválidas). Sin embargo, el chequeo actual solo verifica que el JSON sea válido y que la confianza autodeclarada sea `"alta"`, sin comprobar si la categoría es realmente correcta. Esto es riesgoso porque la confianza autodeclarada no está calibrada ni es consistente entre modelos: en el reclamo ambiguo R20 (`cobro_duplicado`), `nube-chico` declaró confianza alta mientras `nube-grande` marcó confianza baja, y en los 6 casos donde la cascada escaló (R04, R07, R14, R16, R17 y R19) `nube-chico` ya había acertado.
-
-Para mejorar el chequeo en producción se podrían combinar:
-- **Reglas deterministas de riesgo:** forzar escalamiento a revisión humana ante categorías críticas (`sospecha_fraude`) o señales explícitas en el texto (montos altos, palabras clave de fraude o bloqueos de cuenta), sin depender de la confianza del modelo.
-- **Evaluación externa y muestreo continuo:** medir los errores silenciosos (confianza alta con categoría incorrecta) sobre un conjunto más grande con etiquetas humanas o un modelo juez calibrado contra esas etiquetas.
-- **Doble chequeo en casos ambiguos:** usar un segundo modelo independiente o pedir una justificación breve contrastada con definiciones de categoría cuando el reclamo mencione más de un síntoma.
 
 
