@@ -45,6 +45,20 @@ Fuente: Feng, K. J. K., McDonald, D. W. y Zhang, A. X. (2025). *Levels of Autono
 
 <!-- Copiar el bloque de la entrada para cada nueva (001, 002…) -->
 
+### Entrada 001 · Lab 1 · Comparación de modelos y decisión
+
+| Campo | Detalle |
+|---|---|
+| Fecha | 2026-11-28 |
+| Herramienta | Antigravity IDE |
+| Nivel de autonomía | 2 colaborador |
+| Para qué se usó | Diagnosticar errores de Git (`.env` en carpeta padre, rama sin commits en el PR) y completar las secciones 2 y 5 de `lab1/DECISION.md`. |
+| Qué hizo la IA | Verificó el estado del repositorio y las pruebas de CI locales, explicó comandos de Git (`check-ignore`, `switch`, `pull`) y redactó las secciones 2 y 5 de `lab1/DECISION.md` a partir de los CSV medidos. |
+| Qué hubo que corregir o rehacer | Revisar los números y confirmar que coincidieran con `resumen.md` y los tres CSV de `lab1/resultados/`. |
+| Cómo se verificó | Ejecución de `ruff check .`, `pytest -q --cov=app --cov-fail-under=60` y lectura de `lab1/DECISION.md` y `git status`. |
+| Qué decisión fue propia | Ejecución de las corridas, análisis de los reclamos clave (R07, R17, R20) y definición de la regla de ruteo. |
+| Commit o PR | Rama `lab1/comparar-modelos` |
+
 ---
 
 ## Resumen por laboratorio
@@ -54,7 +68,7 @@ Al cerrar cada laboratorio se completa una fila. Al final del programa, cada par
 | Lab | Entradas | Nivel más usado | Parte hecha por el agente (aprox. %) | Parte que hubo que rehacer (aprox. %) |
 |---|---|---|---|---|
 | Lab 0 | | | | |
-| Lab 1 | | | | |
+| Lab 1 | 1 | 2 colaborador | 25 % | 0 % |
 | Lab 2 | | | | |
 | Lab 3 | | | | |
 | Lab 4 | | | | |
